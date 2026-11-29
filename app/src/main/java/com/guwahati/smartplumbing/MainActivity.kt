@@ -37,9 +37,9 @@ class MainActivity : Activity() {
         render()
     }
 
-    private fun t(en: String, hi: String, as: String): String = when (lang) {
+    private fun t(en: String, hi: String, assamese: String): String = when (lang) {
         "hi" -> hi
-        "as" -> as
+        "as" -> assamese
         else -> en
     }
 
