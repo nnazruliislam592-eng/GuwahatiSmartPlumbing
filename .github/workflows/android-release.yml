@@ -23,8 +23,10 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Gradle
+      - name: Set up Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
 
       - name: Decode release keystore
         env:
@@ -44,9 +46,7 @@ jobs:
           test -n "$KEY_ALIAS"
           test -n "$KEY_PASSWORD"
 
-          chmod +x ./gradlew
-
-          ./gradlew :app:bundleRelease \
+          gradle :app:bundleRelease \
             --no-daemon \
             -Pandroid.injected.signing.store.file="$RUNNER_TEMP/release-keystore.jks" \
             -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
